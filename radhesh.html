@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Shop</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+header {
+  background: #222;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.products {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.product {
+  background: white;
+  margin: 10px;
+  padding: 15px;
+  width: 200px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+button {
+  background: green;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.cart {
+  background: white;
+  margin: 20px;
+  padding: 15px;
+  border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>My Small Shop</h1>
+<p>Simple Ecommerce Website</p>
+</header>
+
+<div class="products">
+
+<div class="product">
+  <h3>T-Shirt</h3>
+  <p>₹500</p>
+  <button onclick="addToCart('T-Shirt', 500)">Add</button>
+</div>
+
+<div class="product">
+  <h3>Shoes</h3>
+  <p>₹1200</p>
+  <button onclick="addToCart('Shoes', 1200)">Add</button>
+</div>
+
+<div class="product">
+  <h3>Watch</h3>
+  <p>₹800</p>
+  <button onclick="addToCart('Watch', 800)">Add</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>Cart</h2>
+<ul id="cart-items"></ul>
+<h3>Total: ₹<span id="total">0</span></h3>
+</div>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+  let list = document.getElementById("cart-items");
+
+  let item = document.createElement("li");
+  item.innerText = name + " - ₹" + price;
+  list.appendChild(item);
+
+  total += price;
+  document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
